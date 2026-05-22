@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Audio Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <!-- Howler.js (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" aria-hidden="true"></div>
+      <h1>EVENT<span>AUDIO</span></h1>
+    </div>
+    <div class="live-badge">
+      <span class="pulse"></span> LIVE READY
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- COLUNA ESQUERDA: Upload + Playlist -->
+    <section class="panel queue-panel">
+      <div class="panel-head">
+        <h2>Fila de Reprodução</h2>
+      </div>
+
+      <!-- Dropzone -->
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Arraste arquivos de áudio aqui">
+        <svg viewBox="0 0 24 24" class="dz-icon"><path d="M12 16V4m0 0L8 8m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        <p class="dz-title">Arraste MP3 / WAV aqui</p>
+        <p class="dz-sub">ou clique para selecionar</p>
+        <input type="file" id="file-input" accept="audio/*,.mp3,.wav" multiple hidden />
+      </div>
+      <p id="upload-status" class="upload-status"></p>
+
+      <!-- Lista -->
+      <ul id="playlist" class="playlist"></ul>
+      <div id="empty-state" class="empty-state">
+        <p>Nenhuma faixa na fila.</p>
+        <span>Envie arquivos para começar.</span>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA: Player -->
+    <section class="panel player-panel">
+      <div class="now-art" aria-hidden="true">
+        <div class="vinyl">
+          <div class="vinyl-center"></div>
+        </div>
+      </div>
+
+      <div class="now-info">
+        <span class="now-label">TOCANDO AGORA</span>
+        <h3 id="now-title">—</h3>
+        <p id="now-state" class="now-state">Pronto</p>
+      </div>
+
+      <div class="seek">
+        <span id="time-current" class="time">0:00</span>
+        <input id="seekbar" class="seekbar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso da faixa" />
+        <span id="time-duration" class="time">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="btn-prev" class="ctrl ctrl-sm" aria-label="Anterior">
+          <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button id="btn-play" class="ctrl ctrl-lg" aria-label="Tocar">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="btn-next" class="ctrl ctrl-sm" aria-label="Próxima">
+          <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+        </button>
+      </div>
+
+      <p class="hint">Espaço = Play/Pause · ← → = Faixa · Pause com fade-out de 2s</p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
